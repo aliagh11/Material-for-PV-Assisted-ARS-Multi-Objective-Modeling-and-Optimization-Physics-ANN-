@@ -1,0 +1,122 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% ---------------------------------
+% Packages
+% ---------------------------------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+
+% ---------------------------------
+% Read CSV files
+% ---------------------------------
+\pgfplotstableread[col sep=comma]{mdott.csv}\mdottable
+\pgfplotstableread[col sep=comma]{qdote.csv}\qetable
+\pgfplotstableread[col sep=comma]{qdes.csv}\qdestable
+\pgfplotstableread[col sep=comma]{wpercentage.csv}\wtable
+
+\begin{document}
+
+% =====================================================
+% 1) Mass flow rate (mdot)
+% =====================================================
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=7cm,
+    xlabel={$t\;[\mathrm{s}]$},
+    ylabel={$\dot{m}(t)\;[\mathrm{kg/s}]$},
+    grid=both,
+    tick style={black},
+    label style={font=\large},
+    tick label style={font=\large},
+]
+
+\addplot[
+    blue,
+    thick
+]
+table[x=time_s, y=mdot_kg_s] {\mdottable};
+
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.8cm}
+
+% =====================================================
+% 2) Heat transfer rate Qe
+% =====================================================
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=7cm,
+    xlabel={$t\;[\mathrm{s}]$},
+    ylabel={$\dot{Q}_e(t)\;[\mathrm{W}]$},
+    grid=both,
+    tick style={black},
+    label style={font=\large},
+    tick label style={font=\large},
+]
+
+\addplot[
+    blue,
+    thick
+]
+table[x=time_s, y=q_dot_e] {\qetable};
+
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.8cm}
+
+% =====================================================
+% 3) Desorption heat Q_des
+% =====================================================
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=7cm,
+    xlabel={$t\;[\mathrm{s}]$},
+    ylabel={$\dot{Q}_{\mathrm{des}}(t)\;[\mathrm{W}]$},
+    grid=both,
+    tick style={black},
+    label style={font=\large},
+    tick label style={font=\large},
+]
+
+\addplot[
+    blue,
+    thick
+]
+table[x=time_s, y=q_dot_e] {\qdestable};
+
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.8cm}
+
+% =====================================================
+% 4) Water uptake percentage
+% =====================================================
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=7cm,
+    xlabel={$t\;[\mathrm{s}]$},
+    ylabel={$w(t)\;[\%]$},
+    grid=both,
+    tick style={black},
+    label style={font=\large},
+    tick label style={font=\large},
+]
+
+\addplot[
+    blue,
+    thick
+]
+table[x=time_s, y=q_dot_e] {\wtable};
+
+\end{axis}
+\end{tikzpicture}
+
+\end{document}
